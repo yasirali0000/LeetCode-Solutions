@@ -1,8 +1,10 @@
 class Solution {
-    public boolean containsDuplicate(int[] arr) {
-        Arrays.sort(arr);
-        for(int i=0;i<arr.length-1;i++) {
-            if(arr[i]==arr[i+1]) return true;
+    public boolean containsDuplicate(int[] nums) {
+        int n = nums.length;
+        Arrays.sort(nums);
+        for (int i = 0; i < n-1; i++) {
+            if (nums[i] == nums[i+1])
+                return true;
         }
         return false;
     }
