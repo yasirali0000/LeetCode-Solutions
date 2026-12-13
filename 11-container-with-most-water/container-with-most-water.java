@@ -1,17 +1,19 @@
 class Solution {
-    public int maxArea(int[] arr) {
-        int n = arr.length;
-        int left = 0;
-        int right = n-1;
-        int maxarea = 0;
-        while(left<right) {
-            int width = right-left;
-            int length = Math.min(arr[left],arr[right]);
-            int area = length * width;
-            maxarea = Math.max(maxarea,area);
-            if(arr[left]<arr[right]) left++;
-            else right--;
+    public int maxArea(int[] height) {
+        int n = height.length;
+        int max = 0;
+        int i = 0, j = n - 1;
+        while (i < j) {
+            int high = Math.min(height[i], height[j]);
+            int width = j - i;
+            int area = high * width;
+            max = Math.max(area, max);
+            if (height[i] < height[j]) {
+                i++;
+            } else {
+                j--;
+            }
         }
-        return maxarea;
+        return max;
     }
 }
