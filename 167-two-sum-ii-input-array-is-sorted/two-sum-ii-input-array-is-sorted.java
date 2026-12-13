@@ -1,15 +1,14 @@
 class Solution {
-    public int[] twoSum(int[] arr, int target) {
+    public int[] twoSum(int[] arr, int tar) {
         int n = arr.length;
-        int i=0,j=n-1;
         int[] ans = new int[2];
-        while(i<=j) {
-            int sum = arr[i]+arr[j];
-            if(sum == target) {
+        int i=0,j=n-1;
+        while(i<j) {
+            if((arr[i]+arr[j]) == tar) {
                 ans[0] = i+1;
                 ans[1] = j+1;
                 return ans;
-            } else if(sum < target) i++;
+            }else if((arr[i]+arr[j])<tar) i++;
             else j--;
         }
         return ans;
